@@ -1,30 +1,32 @@
 ---
-import Logo from '../components/Logo.astro';
-
-const navItems = [
-    { linkText: 'Home', href: '/' },
-    { linkText: 'Revalidation', href: '/revalidation' },
-    { linkText: 'Image CDN', href: '/image-cdn' },
-    { linkText: 'Edge Function', href: '/edge' },
-    { linkText: 'Blobs', href: '/blobs' }
-];
 ---
 
-<nav class="flex flex-wrap items-center gap-4 pt-6 pb-16 sm:pt-12 sm:pb-24">
-    <a href="/">
-        <Logo />
+<nav class="w-full max-w-5xl mx-auto px-6 sm:px-12 py-6 sm:py-8 flex items-center justify-between">
+    <a href="/" class="flex items-center no-underline hover:opacity-90">
+        <svg width="260" height="48" viewBox="0 0 260 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cypress Waste logo">
+            <!-- Cypress tree icon -->
+            <g transform="translate(4, 4)">
+                <!-- Tree canopy -->
+                <path d="M20 2 L28 14 L25 14 L30 24 L27 24 L32 34 L8 34 L13 24 L10 24 L15 14 L12 14 Z" fill="#6abf69"/>
+                <!-- Trunk -->
+                <rect x="17.5" y="34" width="5" height="6" rx="1" fill="#a0785a"/>
+            </g>
+            <!-- Recycling arrows accent -->
+            <g transform="translate(6, 16)" opacity="0.9">
+                <path d="M20 8l2-3h-4l2 3z" fill="white"/>
+                <path d="M22.5 6.5a6 6 0 0 0-5-2.8" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                <path d="M14 14l-2 3h4l-2-3z" fill="white"/>
+                <path d="M12 16a6 6 0 0 0 5 2.8" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                <path d="M24 18l3-1-1-3" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M24 17a6 6 0 0 0 0-5.5" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- "CYPRESS" text -->
+            <text x="48" y="23" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="3" fill="white" text-anchor="start">CYPRESS</text>
+            <!-- "WASTE" text -->
+            <text x="48" y="41" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" letter-spacing="5" fill="#6abf69" text-anchor="start">WASTE</text>
+            <!-- Decorative line between words -->
+            <line x1="48" y1="27" x2="168" y2="27" stroke="#6abf69" stroke-width="1" opacity="0.5"/>
+        </svg>
     </a>
-    {
-        !!navItems?.length && (
-            <ul class="flex flex-wrap gap-x-4 gap-y-1">
-                {navItems.map((item) => (
-                    <li>
-                        <a href={item.href} class="inline-block px-1.5 py-1 sm:px-3 sm:py-2">
-                            {item.linkText}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        )
-    }
+    <a href="/#contact" class="btn text-sm py-2 px-4">Contact Us</a>
 </nav>

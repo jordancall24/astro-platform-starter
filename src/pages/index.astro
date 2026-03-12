@@ -1,19 +1,117 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Reliable Waste Management Solutions">
+    <!-- Hero Section -->
+    <section class="py-16 sm:py-24">
+        <h1 class="mb-6 max-w-3xl">Reliable waste management you can count on.</h1>
+        <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mb-8">
+            Cypress Waste provides dependable residential and commercial waste collection, recycling, and disposal services. Let us handle the mess so you can focus on what matters.
+        </p>
+        <a href="#contact" class="btn btn-lg">Get in Touch</a>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="py-12 sm:py-16 border-t border-white/10">
+        <h2 class="mb-10">Our Services</h2>
+        <div class="grid sm:grid-cols-3 gap-8">
+            <div class="bg-surface-light rounded-xl p-6">
+                <h3 class="mb-3 text-accent">Residential Pickup</h3>
+                <p class="text-gray-300">Scheduled curbside collection for homes and neighborhoods. Weekly or bi-weekly plans available.</p>
+            </div>
+            <div class="bg-surface-light rounded-xl p-6">
+                <h3 class="mb-3 text-accent">Commercial Services</h3>
+                <p class="text-gray-300">Custom waste solutions for businesses, offices, and construction sites of all sizes.</p>
+            </div>
+            <div class="bg-surface-light rounded-xl p-6">
+                <h3 class="mb-3 text-accent">Recycling Programs</h3>
+                <p class="text-gray-300">Comprehensive recycling and sustainability programs to reduce landfill waste and support the environment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-12 sm:py-16 border-t border-white/10">
+        <h2 class="mb-4">Contact Us</h2>
+        <p class="text-gray-300 mb-8 max-w-xl">Interested in learning more about Cypress Waste? Fill out the form below and a member of our team will be in touch.</p>
+
+        <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="/success"
+            class="max-w-xl space-y-6"
+        >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="hidden">
+                <label>Don't fill this out: <input name="bot-field" /></label>
+            </p>
+
+            <div>
+                <label for="name" class="block text-sm font-medium mb-2">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    class="w-full rounded-lg border border-white/20 bg-surface-light px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    placeholder="Jane Smith"
+                />
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium mb-2">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    class="w-full rounded-lg border border-white/20 bg-surface-light px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    placeholder="jane@example.com"
+                />
+            </div>
+
+            <div>
+                <label for="phone" class="block text-sm font-medium mb-2">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="w-full rounded-lg border border-white/20 bg-surface-light px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    placeholder="(555) 123-4567"
+                />
+            </div>
+
+            <div>
+                <label for="service" class="block text-sm font-medium mb-2">Service Interested In</label>
+                <select
+                    id="service"
+                    name="service"
+                    class="w-full rounded-lg border border-white/20 bg-surface-light px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                >
+                    <option value="">Select a service</option>
+                    <option value="residential">Residential Pickup</option>
+                    <option value="commercial">Commercial Services</option>
+                    <option value="recycling">Recycling Programs</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    class="w-full rounded-lg border border-white/20 bg-surface-light px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-y"
+                    placeholder="Tell us about your waste management needs..."
+                ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-lg w-full sm:w-auto">Send Message</button>
+        </form>
+    </section>
 </Layout>
